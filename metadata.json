@@ -1,0 +1,8 @@
+{
+  "name": "CareerQuest",
+  "description": "Interactive career discovery mind-map and companion for Indian students exploring SSC, Intermediate, Polytechnic, ITI, Degree, postgraduate, and career pathways.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

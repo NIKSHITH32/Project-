@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes edgeDashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.career-edge-active {
+  stroke-dasharray: 8 4;
+  animation: edgeDashFlow 0.9s linear infinite;
+}
+
+.career-edge-alt {
+  stroke-dasharray: 6 5;
+  animation: edgeDashFlow 1.2s linear infinite;
+}
+
+/* React Flow subtle customization for light/dark canvas harmony */
+.react-flow__controls {
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.dark .react-flow__controls button {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border-bottom-color: #1e293b;
+}
+
+.dark .react-flow__controls button:hover {
+  background-color: #1e293b;
+}
+
+.react-flow__minimap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.dark .react-flow__minimap {
+  background-color: #0f172a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-edge-active,
+  .career-edge-alt {
+    animation: none;
+  }
+}
